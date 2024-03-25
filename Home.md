@@ -24,14 +24,12 @@ Many peple use G'MIC and keep coming up with new ways to use it, so it's always 
 
 Image-processing can be hard, but don't worry. We'll make it easy for you. We'll break it down into small parts so it's simple to understand.
 
-First, we'll start with the [basics](./basic/Basic-Nodes.md). We'll show you how to use the different parts of the tool with examples, tips, and tricks. This way, you'll learn the important skills without feeling overwhelmed.
+First, we'll start with the [basics](https://github.com/gemell1/ComfyUI_GMIC/wiki/Basic-Nodes). We'll show you how to use the different parts of the tool with examples, tips, and tricks. This way, you'll learn the important skills without feeling overwhelmed.
 
-Then, we'll learn more about the [command-line](./basic/Basic-Nodes.md) version. This is a way to use the tool by typing special words on a computer. It's not just about clicking on buttons.
+Then, we'll learn more about the [command-line](https://github.com/gemell1/ComfyUI_GMIC/wiki/Basic-Nodes) version. This is a way to use the tool by typing special words on a computer. It's not just about clicking on buttons.
 
-To help you explain your ideas better, we'll teach you a [special language](./basic/Basic-Nodes.md) that the tool uses. With this language, you'll be able to use the tool even more effectively.
+To help you explain your ideas better, we'll teach you a [special language](https://github.com/gemell1/ComfyUI_GMIC/wiki/Basic-Nodes) that the tool uses. With this language, you'll be able to use the tool even more effectively.
 
-After that, it's time for some fun! We'll give you some special ways to use the tool more quickly. We'll give you a list of [shortcuts](./basic/Basic-Nodes.md), so you can move through the many features easily and make your image-changing tasks even quicker.
+After that, it's time for some fun! We'll give you some special ways to use the tool more quickly. We'll give you a list of [shortcuts](https://github.com/gemell1/ComfyUI_GMIC/wiki/Basic-Nodes), so you can move through the many features easily and make your image-changing tasks even quicker.
 
 The rest of the parts are just for keeping track of things and trying out new things. Don't worry, we'll guide you step-by-step. It'll be an exciting journey!
-
-
