@@ -1,0 +1,331 @@
+{
+  "last_node_id": 18,
+  "last_link_id": 31,
+  "nodes": [
+    {
+      "id": 15,
+      "type": "PreviewImage",
+      "pos": [
+        2120.8154707031244,
+        5.455996826171821
+      ],
+      "size": {
+        "0": 210,
+        "1": 252
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 28
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 11,
+      "type": "GmicCliWrapper",
+      "pos": [
+        1162,
+        14
+      ],
+      "size": {
+        "0": 315,
+        "1": 58
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GmicCliWrapper"
+      },
+      "widgets_values": [
+        "-display"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "pos": [
+        1512,
+        14
+      ],
+      "size": {
+        "0": 210,
+        "1": 252
+      },
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 17,
+      "type": "PreviewImage",
+      "pos": [
+        1512,
+        434
+      ],
+      "size": {
+        "0": 210,
+        "1": 252
+      },
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 16,
+      "type": "GmicCliWrapper",
+      "pos": [
+        1784.815470703127,
+        5.455996826171821
+      ],
+      "size": {
+        "0": 315,
+        "1": 58
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            28
+          ],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GmicCliWrapper"
+      },
+      "widgets_values": [
+        "store[0] e -input input/example.png text 2,72%,62%,25% -display -output input/example2.png"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        770,
+        42
+      ],
+      "size": [
+        322,
+        308
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            27,
+            29,
+            31
+          ],
+          "shape": 3,
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "shape": 3,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "GmicCliWrapper",
+      "pos": [
+        1162,
+        434
+      ],
+      "size": {
+        "0": 315,
+        "1": 58
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            30
+          ],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GmicCliWrapper"
+      },
+      "widgets_values": [
+        "store[0] e -input https://gmic.eu/img/sample_gmicky.png"
+      ]
+    }
+  ],
+  "links": [
+    [
+      16,
+      11,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      1,
+      0,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      28,
+      16,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      29,
+      1,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      18,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      1,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Displaying",
+      "bounding": [
+        1137,
+        -79,
+        603,
+        382
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "locked": false
+    },
+    {
+      "title": "List of Images",
+      "bounding": [
+        1762,
+        -77,
+        603,
+        389
+      ],
+      "color": "#8AA",
+      "font_size": 24,
+      "locked": false
+    },
+    {
+      "title": "Source of Images",
+      "bounding": [
+        1142,
+        335,
+        594,
+        369
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "locked": false
+    }
+  ],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

@@ -1,3 +1,4 @@
+
 # Usage
 
 First, we'll start with the requirements. You'll want to make sure you have everything installed, as mentioned in the [Quickstart](https://github.com/gemell1/ComfyUI_GMIC/) section. Then, you'll open your ComfyUI and load the workflow.
@@ -26,13 +27,15 @@ If you run the generation, it will stop and open a window called "G'MIC-Qt." Thi
 > [!NOTE]
 > The "G'MIC-Qt" interface has an *Apply* button. This will apply the effect without sending the result back to ComfyUI. This is useful if you want to keep experimenting with different filters on the same image.
 
-### [Basic Fx Double](./basic--double.json)
+### [Basic Fx Double](./workflow-basic--double.json)
 
 This is similar to the last one, but this time we're applying the effect twice.
 
 1. Insert a G'MIC-Cli node between the G'MIC-Qt node and the Preview Image node.
-2. Similar to the previous workflow, but before hitting the *OK* button, press the *Copy Command* button in the upper right corner of the parameter. 
+2. Similar to the previous workflow, but before hitting the *OK* button, press the *Copy Command* button in the upper right corner of the parameter.
+
     ![](./images/screenshot--gmic-qt.png)
+
 3. Paste the command in the Cli node command box.
 
 If everything goes well, the process should run smoothly, and you'll see the effect rendered twice. This is just for demonstration and to help you learn.
@@ -42,18 +45,21 @@ The first command you learned is `fx_`. It's used for artistic effects on an ima
 > [!NOTE]
 > Remember that you can add multiple Qt and Cli nodes in multiple passes. Every processed image will output its processed result until it reaches its final destination output. This is useful for more advanced image manipulations.
 
-### [Processing Batch of Image](./basic--batch.json)
+### [Processing Batch of Image](./workflow-basic--batch.json)
 
 A bit like the Basic FX one, but loads a batch of 4 images. It will be processed, one by one, by the nodes in the workflow, and allows you to process multiple images in a chain.
 
 > [!NOTE]
-> There's a less spaghetti way to do image processing chaining. G'MIC has a [powerful](#-g-mic-language) language for scripting and creating custom commands tailored to your needs.
+> There's a less spaghetti way to do image processing chaining. G'MIC has a [powerful language](#-g-mic-language) for scripting and creating custom commands tailored to your needs.
 
 ## 💻 More Cli
 
 Previous section shows while the G'MIC-Qt node is great for beginners, it has limitations. To access more features, you need a raw method like the Cli node.
 
-### [Displaying](./basic--cli.json)
+<img src='./images/workflow-basic--cli.png' width='768'>
+
+
+### [Displaying](./workflow-basic--cli.json)
 
 Let's talk about what happening under the hood from a simple connection between the nodes. First, an image from a Load Image node is sent to a G'MIC Cli node. Then G'MIC Cli node processes the command supplied, in this case, `-display`. The processed image is then displayed in its dedicated window. After that, the processed image is sent again to a Preview Image node.
 
@@ -68,7 +74,7 @@ Pipeline:
 > [!NOTE]
 > In the Display window, use '1-0' key to Zoom. Drag the wheel mouse button to move the image. Use 'c' to reposition the image and 'n' to toogle normalization.
 
-### [List of Images](./basic--cli.json)
+### [List of Images](./workflow-basic--cli.json)
 
 Now here’s the thing. The image in the Load Image and Preview Image nodes work as "**placeholders**", as they *require an image to be present*. Really understanding this concept will provide a clear understanding of the pipeline flow.
 
@@ -131,7 +137,7 @@ Now refresh ComfyUI and look at the Load Image file list. You should see a new i
 
 That's it! We're removing the first image, adding a new image directly from the G'MIC Cli node, and the result goes to the Preview Image node.
 
-### [Source of Images](./basic--cli.json)
+### [Source of Images](./workflow-basic--cli.json)
 
 G'MIC can load images in many ways. Here are the three main ways:
 
@@ -152,7 +158,7 @@ G'MIC can also accept [other types of input](http://127.0.0.1:8000/inout/input.h
 
 G'MIC has a language to organize your processing steps. This "pipeline" is similar to the ComfyUI nodes system. You create your workflows by piping *commands*, or *nodes* just like in ComfyUI, but it's all text-based.
 
-### [Basic Combined](./basic--lang.json)
+### [Basic Combined](./workflow-basic--lang.json)
 
 For example, let's say we have our "Basic FX" command:
 
@@ -179,7 +185,7 @@ The image will be processed, displayed, and saved to your ComfyUI input director
 
 So far so good, but this long line of custom command might look untidy, so let's find a way to make it more elegant.
 
-### [G'MIC’s Custom Command File](./basic--lang.json)
+### [G'MIC’s Custom Command File](./workflow-basic--lang.json)
 
 Now you know how to create long line of custom commands together. It's called *Riffs*, by the way, in official tutorial terms. For maintainability, we then create a G'MIC file (.gmic) by writing Riffs to it. This file is basically a text file, so you can edit it in your favorite notepad or text editor. Let’s make one.
 
@@ -226,7 +232,7 @@ The final saved image will be in the *.gmz* format, which is a native G'MIC imag
 
 ## 🏆 Cheatsheet
 
-We've been gathering some shortcuts to make your image exploration more efficient, And before you go, [we're thrilled](../credits.md) that you've used ComfyUI-GMIC custom node and hope your image-processing journey has been an adventure. *Bon Voyage!*
+We've been gathering some shortcuts to make your image exploration more efficient, And before you go, [we're thrilled](../Credits.md) that you've used ComfyUI-GMIC custom node and hope your image-processing journey has been an adventure. *Bon Voyage!*
 
 > [!WARNING]
 > For the sake of brevity, the `-store[0] e` command (for removing req image) is not written.
@@ -279,6 +285,4 @@ We've been gathering some shortcuts to make your image exploration more efficien
   -input input/example.png x_crop to_gray negate x_threshold negate dilate 9 negate normalize 0,255
 
   ```
-
-
 
